@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Mensagem do Coração</title>
+    <!-- Carrega Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte padrão e fundo romântico */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #4B0000; /* Vermelho escuro, quase bordô */
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        /* Classes personalizadas para as pétalas caindo */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(10vw) rotate(360deg);
+                opacity: 0.5;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            top: -10%;
+            width: 15px;
+            height: 15px;
+            background-color: rgba(255, 192, 203, 0.7); /* Rosa suave */
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: fall linear infinite;
+            pointer-events: none; /* Ignora cliques */
+        }
+
+        /* Variações de animação para simular aleatoriedade */
+        .petal:nth-child(2n) {
+            background-color: rgba(255, 0, 0, 0.6); /* Vermelho mais forte */
+            animation-duration: 15s;
+            animation-delay: -5s;
+        }
+        .petal:nth-child(3n) {
+            background-color: rgba(255, 160, 160, 0.8);
+            animation-duration: 20s;
+            animation-delay: -10s;
+            width: 10px;
+            height: 10px;
+        }
+        .petal:nth-child(5n) {
+            animation-duration: 12s;
+            animation-delay: -3s;
+            width: 18px;
+            height: 18px;
+        }
+        .petal:nth-child(7n) {
+            animation-duration: 25s;
+            animation-delay: -8s;
+            transform: translateX(-5vw);
+        }
+
+        /* Estilo do container principal */
+        .card-container {
+            min-height: 100vh;
+        }
+        
+        /* Estilo da caixa de mensagem */
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.95); /* Fundo branco semi-transparente */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Estilo da foto (adaptado para a imagem) */
+        .photo-placeholder {
+            width: 200px;
+            height: 200px;
+            border: 4px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            /* Fundo usado apenas se a imagem não carregar */
+            background-color: #f7e0e0;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Efeito de Pétalas Caindo (Gerado por JavaScript) -->
+    <div id="petal-container"></div>
+
+    <!-- Container Principal do Conteúdo -->
+    <div class="card-container flex items-center justify-center p-4">
+        
+        <!-- Etapa 1: Mensagem e Sentimentos -->
+        <div id="stage1" class="message-box max-w-lg w-full p-8 md:p-12 rounded-2xl text-center transition-opacity duration-1000">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-[#990000] mb-6">
+                A Mais Pura Expressão do Meu Amor
+            </h1>
+            
+            <!-- Frase Romântica (Introdução) -->
+            <p class="text-gray-700 text-xl font-semibold mb-4 italic">
+                "Eu tentei seguir em frente, mas o amor por você reacendeu. Por favor, leia o que está no meu coração."
+            </p>
+
+            <!-- Sentimentos (Seu texto detalhado) -->
+            <p class="text-gray-600 mb-8 leading-relaxed">
+                Sempre que orava para Deus me enviar alguém, o amor que eu sentia por você e ainda sinto reacendia de uma forma que não sei explicar. Agora eu tenho certeza, mais que tudo: **é você que quero ao meu lado, é com você que quero me casar e constituir uma família.**
+            </p>
+            
+            <!-- Versículo Bíblico -->
+            <div class="bg-red-50 border-l-4 border-[#990000] p-4 mb-10 rounded-lg">
+                <p class="text-gray-800 font-medium">
+                    "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha. Não maltrata, não procura os seus interesses, não se ira facilmente, não guarda rancor. O amor não se alegra com a injustiça, mas se alegra com a verdade. Tudo sofre, tudo crê, tudo espera, tudo suporta. O amor jamais acaba."
+                </p>
+                <p class="text-[#990000] text-sm mt-2 font-bold">
+                    (1 Coríntios 13:4-8)
+                </p>
+            </div>
+            
+            <!-- Botão para a Segunda Página -->
+            <button id="next-button" 
+                    class="bg-[#990000] hover:bg-[#c20000] text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-xl text-lg">
+                Clique Aqui para a Segunda Página
+            </button>
+        </div>
+
+        <!-- Etapa 2: Foto e Finalização (Inicialmente Escondida) -->
+        <div id="stage2" class="message-box max-w-lg w-full p-8 md:p-12 rounded-2xl text-center hidden transition-opacity duration-1000">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#990000] mb-8">
+                O Nosso Recomeço
+            </h2>
+
+            <!-- Foto -->
+            <div class="flex justify-center mb-8">
+                <!-- URL DIRETA DA IMAGEM -->
+                <img id="our-photo" 
+                     src="https://i.ibb.co/ccZFVr5z/20231224-202700.jpg" 
+                     alt="Nossa Foto" 
+                     class="photo-placeholder rounded-full transition transform hover:rotate-2">
+            </div>
+
+            <!-- Frase Final -->
+            <p class="text-gray-700 text-xl font-semibold mb-6 italic">
+                "Você é a melhor parte de mim. Não consigo imaginar um futuro onde nossos caminhos não se cruzem. Vamos tentar de novo."
+            </p>
+
+            <p class="text-4xl md:text-6xl font-black text-[#990000] animate-pulse">
+                Eu te amo. Para sempre.
+            </p>
+
+            <button onclick="window.location.reload();"
+                    class="mt-8 bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105 text-sm">
+                Voltar
+            </button>
+        </div>
+    </div>
+
+    <!-- Áudio de Fundo -->
+    <audio id="background-music" loop>
+        <!-- LINK DIRETO DA MÚSICA INSERIDO AQUI (CONVERSÃO DO LINK DO GOOGLE DRIVE) -->
+        <source src="https://drive.google.com/uc?export=download&id=1LW3PVU-R3nyyKmxKwk2YV6QpftQwhrFT" type="audio/mp3">
+        Seu navegador não suporta a tag de áudio.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stage1 = document.getElementById('stage1');
+            const stage2 = document.getElementById('stage2');
+            const nextButton = document.getElementById('next-button');
+            const music = document.getElementById('background-music');
+            
+            // 1. Geração das Pétalas Caindo (CSS/JS)
+            const petalContainer = document.getElementById('petal-container');
+            const numberOfPetals = 30; // Ajuste a quantidade conforme necessário
+
+            for (let i = 0; i < numberOfPetals; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                // Posição horizontal aleatória
+                petal.style.left = `${Math.random() * 100}vw`; 
+                
+                // Duração e atraso aleatórios para variação
+                petal.style.animationDuration = `${10 + Math.random() * 15}s`;
+                petal.style.animationDelay = `-${Math.random() * 20}s`;
+                
+                petalContainer.appendChild(petal);
+            }
+
+            // 2. Lógica de Transição entre Etapas
+            nextButton.addEventListener('click', () => {
+                // Tenta iniciar a música se a fonte tiver sido definida
+                const musicSource = music.querySelector('source');
+                if (musicSource && musicSource.src && musicSource.src.includes('http')) { 
+                    music.play().catch(error => {
+                        console.error("Não foi possível iniciar a música automaticamente. Garanta que o link da música está correto.", error);
+                    });
+                }
+                
+                // Oculta Etapa 1 com animação de fade
+                stage1.classList.remove('opacity-100');
+                stage1.classList.add('opacity-0');
+
+                // Espera o fade-out (1000ms) antes de mudar o display
+                setTimeout(() => {
+                    stage1.classList.add('hidden');
+                    
+                    // Exibe Etapa 2
+                    stage2.classList.remove('hidden');
+                    
+                    // Inicia o fade-in da Etapa 2
+                    setTimeout(() => {
+                        stage2.classList.remove('opacity-0');
+                        stage2.classList.add('opacity-100');
+                    }, 50); // Pequeno delay para garantir que o 'hidden' foi removido
+                }, 1000); 
+            });
+
+            // Configuração inicial de opacidade para transição
+            stage1.classList.add('opacity-100');
+            stage2.classList.add('opacity-0');
+        });
+    </script>
+</body>
+</html>
